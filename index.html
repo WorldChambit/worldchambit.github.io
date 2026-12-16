@@ -965,7 +965,7 @@
       <nav class="nav-links" aria-label="메뉴">
         <button onclick="jumpTo('sermon', this)">말씀·소식</button>
         <button id="navYoutubeBtn" onclick="showPage('youtube', this)">라이브·영상</button>
-        <button onclick="jumpTo('prayer', this)">기도·선교</button>
+        <button id="navPrayerBtn" onclick="showPage('prayer', this)">기도·선교</button>
         <button id="navActivitiesBtn" onclick="showPage('activities', this)">교회활동</button>
         <button onclick="jumpTo('worship', this)">예배안내</button>
         <button onclick="jumpTo('location', this)">오시는길</button>
@@ -1056,57 +1056,6 @@
         <div class="youtube-live-note" id="youtubeLiveNote">
           예배 시간에는 <strong>🔴 실시간 라이브</strong> 탭을 눌러 생방송을 시청하세요. 지난 설교 목록은 상단 <strong>라이브·영상</strong> 메뉴나 <strong>최근 설교 전체 보기</strong>에서 골라 볼 수 있습니다.
         </div>
-      </div>
-    </section>
-
-    <section id="prayer" class="block">
-      <div class="section-head">
-        <div>
-          <div class="section-eyebrow">Prayer &amp; Mission</div>
-          <h2 class="section-title">기도제목 · 후원 선교지</h2>
-        </div>
-      </div>
-
-      <div class="split-grid" style="margin-bottom: 18px;">
-        <div class="focus-card">
-          <div class="sermon-label" style="margin-bottom: 10px;">정시 집중 기도제목</div>
-          <div class="focus-item">☞ 1천만, 40만, 20만, 300, 30 지교회 (일본, 티벳, 파나마, 파키스탄 선교)</div>
-          <div class="focus-item">☞ 류광수 목사님과 양혜연 목사님의 5력과 사역을 위해!</div>
-          <div class="focus-item">☞ RUTC 및 건축을 통해 지역 문화를 바꾸는 역사가 있게 하옵소서!</div>
-        </div>
-
-        <div class="card">
-          <div class="section-eyebrow" style="margin-bottom: 4px;">Mission</div>
-          <h3 style="font-size: 17px; margin-bottom: 10px;">후원 기관 및 선교지</h3>
-          <div class="mission-box" style="margin-top: 0;">
-            <strong>미국 권옥선 · David Pierson 선교사</strong><br />
-            기도제목 (행 19:8-10) — 미주 5000대학 순회 캠프로 미국 복음화
-          </div>
-          <div class="mission-box">
-            <strong>일본 요코하마 임마누엘교회 박제근 선교사</strong><br />
-            가정과 사역에 성령충만을 주셔서 일본 복음화와 세계 복음화가 이뤄지게 하옵소서.
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px;">
-          <h3 style="font-size: 17px;">교회 기도제목</h3>
-          <span style="font-size: 12.5px; color: var(--text-muted);">2026.12.13 주보 기준</span>
-        </div>
-        <ul class="prayer-list">
-          <li class="prayer-item"><span class="prayer-dot">•</span><span>전 성도가 복음으로 Oneness되어 오늘의 전도, 오늘의 말씀, 오늘의 기도를 누리는 전도자의 삶 되게 하시고, 20가지 성경적 전도 방법이 삶과 현장에 성취되게 하옵소서.</span></li>
-          <li class="prayer-item"><span class="prayer-dot">•</span><span>류광수 목사님과 양혜연 목사님에게 성령충만과 5력(영력, 지력, 체력, 경제력, 인력)을 더하여 주사 전도 제자를 세울 수 있도록 전도의 문을 열어주옵소서.</span></li>
-          <li class="prayer-item"><span class="prayer-dot">•</span><span>전도 제자가 세워져 개인(30개)과 가정, 교회와 지역(300개), 민족(40만)과 세계(1천만)를 살리게 하옵소서.</span></li>
-          <li class="prayer-item"><span class="prayer-dot">•</span><span>현장에서 전도 운동을 지속할 시스템이 구축되고 전도 제자와의 만남이 이뤄지게 하옵소서. (행 2:41-42)</span></li>
-          <li class="prayer-item"><span class="prayer-dot">•</span><span>이 지역의 음란, 가난, 종교, 우상, 흑암이 무너지게 하옵소서.</span></li>
-          <li class="prayer-item"><span class="prayer-dot">•</span><span>요셉, 다윗, 사무엘, 다니엘, 엘리사, 디모데, 바울과 같은 렘넌트를 키울 수 있게 하옵소서.</span></li>
-          <li class="prayer-item"><span class="prayer-dot">•</span><span>세빛 비전스쿨, 세빛 돌봄교실을 통해 전도와 선교가 될 수 있도록 성령으로 인도하여 주옵소서.</span></li>
-          <li class="prayer-item"><span class="prayer-dot">•</span><span>99% 밭인 불신자를 전도할 수 있게 전도의 문을 열어주소서.</span></li>
-          <li class="prayer-item"><span class="prayer-dot">•</span><span>본부 RUTC와 지역 RUTC, 교회 건축(학 2:6-9)을 통해 시대와 지역의 문화를 바꾸는 역사를 보게 하옵소서.</span></li>
-          <li class="prayer-item"><span class="prayer-dot">•</span><span>북한 민족교회에 신사참배 죄악과 주체사상 악의 영이 떠나가게 하옵소서. 2천4백만 흑암에 눌린 백성과 24만 핍박받는 지하 성도와 2만4천 명의 탈북자 현장에 하나님 나라가 회복되어 24만 전도 제자들이 일어나게 하시고 북한을 살릴 24시 기도조가 세워지게 하옵소서.</span></li>
-          <li class="prayer-item"><span class="prayer-dot">•</span><span>일본 요코하마 임마누엘교회 박제근 선교사님과 그 가정에 성령충만 주셔서 일본 복음화와 세계 복음화가 이뤄지게 하옵소서. 선교사 10명을 파송할 만큼 전 성도가 5력을 얻게 하옵소서.</span></li>
-        </ul>
       </div>
     </section>
 
@@ -1307,6 +1256,63 @@
             </li>
           </ul>
         </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="prayerView" class="page-view">
+    <main class="container">
+      <div class="subpage-bar">
+        <button class="back-btn" onclick="showPage('home')">← 홈으로</button>
+      </div>
+
+      <div class="section-head" style="margin-bottom: 16px;">
+        <div>
+          <div class="section-eyebrow">Prayer &amp; Mission</div>
+          <h1 class="section-title" style="font-size: 26px;">기도제목 · 후원 선교지</h1>
+        </div>
+      </div>
+
+      <div class="split-grid" style="margin-bottom: 18px;">
+        <div class="focus-card">
+          <div class="sermon-label" style="margin-bottom: 10px;">정시 집중 기도제목</div>
+          <div class="focus-item">☞ 1천만, 40만, 20만, 300, 30 지교회 (일본, 티벳, 파나마, 파키스탄 선교)</div>
+          <div class="focus-item">☞ 류광수 목사님과 양혜연 목사님의 5력과 사역을 위해!</div>
+          <div class="focus-item">☞ RUTC 및 건축을 통해 지역 문화를 바꾸는 역사가 있게 하옵소서!</div>
+        </div>
+
+        <div class="card">
+          <div class="section-eyebrow" style="margin-bottom: 4px;">Mission</div>
+          <h3 style="font-size: 17px; margin-bottom: 10px;">후원 기관 및 선교지</h3>
+          <div class="mission-box" style="margin-top: 0;">
+            <strong>미국 권옥선 · David Pierson 선교사</strong><br />
+            기도제목 (행 19:8-10) — 미주 5000대학 순회 캠프로 미국 복음화
+          </div>
+          <div class="mission-box">
+            <strong>일본 요코하마 임마누엘교회 박제근 선교사</strong><br />
+            가정과 사역에 성령충만을 주셔서 일본 복음화와 세계 복음화가 이뤄지게 하옵소서.
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px;">
+          <h3 style="font-size: 17px;">교회 기도제목</h3>
+          <span style="font-size: 12.5px; color: var(--text-muted);">2026.12.13 주보 기준</span>
+        </div>
+        <ul class="prayer-list">
+          <li class="prayer-item"><span class="prayer-dot">•</span><span>전 성도가 복음으로 Oneness되어 오늘의 전도, 오늘의 말씀, 오늘의 기도를 누리는 전도자의 삶 되게 하시고, 20가지 성경적 전도 방법이 삶과 현장에 성취되게 하옵소서.</span></li>
+          <li class="prayer-item"><span class="prayer-dot">•</span><span>류광수 목사님과 양혜연 목사님에게 성령충만과 5력(영력, 지력, 체력, 경제력, 인력)을 더하여 주사 전도 제자를 세울 수 있도록 전도의 문을 열어주옵소서.</span></li>
+          <li class="prayer-item"><span class="prayer-dot">•</span><span>전도 제자가 세워져 개인(30개)과 가정, 교회와 지역(300개), 민족(40만)과 세계(1천만)를 살리게 하옵소서.</span></li>
+          <li class="prayer-item"><span class="prayer-dot">•</span><span>현장에서 전도 운동을 지속할 시스템이 구축되고 전도 제자와의 만남이 이뤄지게 하옵소서. (행 2:41-42)</span></li>
+          <li class="prayer-item"><span class="prayer-dot">•</span><span>이 지역의 음란, 가난, 종교, 우상, 흑암이 무너지게 하옵소서.</span></li>
+          <li class="prayer-item"><span class="prayer-dot">•</span><span>요셉, 다윗, 사무엘, 다니엘, 엘리사, 디모데, 바울과 같은 렘넌트를 키울 수 있게 하옵소서.</span></li>
+          <li class="prayer-item"><span class="prayer-dot">•</span><span>세빛 비전스쿨, 세빛 돌봄교실을 통해 전도와 선교가 될 수 있도록 성령으로 인도하여 주옵소서.</span></li>
+          <li class="prayer-item"><span class="prayer-dot">•</span><span>99% 밭인 불신자를 전도할 수 있게 전도의 문을 열어주소서.</span></li>
+          <li class="prayer-item"><span class="prayer-dot">•</span><span>본부 RUTC와 지역 RUTC, 교회 건축(학 2:6-9)을 통해 시대와 지역의 문화를 바꾸는 역사를 보게 하옵소서.</span></li>
+          <li class="prayer-item"><span class="prayer-dot">•</span><span>북한 민족교회에 신사참배 죄악과 주체사상 악의 영이 떠나가게 하옵소서. 2천4백만 흑암에 눌린 백성과 24만 핍박받는 지하 성도와 2만4천 명의 탈북자 현장에 하나님 나라가 회복되어 24만 전도 제자들이 일어나게 하시고 북한을 살릴 24시 기도조가 세워지게 하옵소서.</span></li>
+          <li class="prayer-item"><span class="prayer-dot">•</span><span>일본 요코하마 임마누엘교회 박제근 선교사님과 그 가정에 성령충만 주셔서 일본 복음화와 세계 복음화가 이뤄지게 하옵소서. 선교사 10명을 파송할 만큼 전 성도가 5력을 얻게 하옵소서.</span></li>
+        </ul>
       </div>
     </main>
   </div>
@@ -1600,6 +1606,7 @@
       const map = {
         home: "homeView",
         youtube: "youtubeView",
+        prayer: "prayerView",
         activities: "activitiesView",
         detail: "activityDetailView"
       };
@@ -1612,6 +1619,9 @@
       } else if (pageName === "youtube") {
         const navYt = document.getElementById("navYoutubeBtn");
         if (navYt) navYt.classList.add("active");
+      } else if (pageName === "prayer") {
+        const navPrayer = document.getElementById("navPrayerBtn");
+        if (navPrayer) navPrayer.classList.add("active");
       } else if (pageName === "activities" || pageName === "detail") {
         const navBtn = document.getElementById("navActivitiesBtn");
         if (navBtn) navBtn.classList.add("active");
