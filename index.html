@@ -570,6 +570,28 @@
       justify-content: space-between;
     }
 
+    .activity-thumb.has-image {
+      position: relative;
+      height: 200px;
+      padding: 0;
+      background: #dbe6ef;
+    }
+
+    .activity-thumb.has-image img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
+    }
+
+    .activity-thumb.has-image .activity-tag {
+      position: relative;
+      z-index: 1;
+      margin: 14px;
+    }
+
     .activity-tag {
       font-size: 11.5px;
       font-weight: 700;
@@ -899,6 +921,111 @@
       border: 0;
     }
 
+    /* YouTube 재생 화면을 띄울 수 없는 곳(피클 앱 미니앱·오프라인)에서는
+       iframe 대신 같은 자리에 유튜브로 이어 주는 썸네일 카드를 보여 줍니다. */
+    html:not([data-yt="embed"]) .youtube-player-wrap iframe {
+      display: none;
+    }
+
+    .yt-link-card {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 16px;
+      color: #ffffff;
+      text-decoration: none;
+      overflow: hidden;
+      background: #0d1117;
+    }
+
+    html:not([data-yt="embed"]) .yt-link-card.active {
+      display: flex;
+    }
+
+    .yt-link-card .yt-card-thumb {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.86;
+    }
+
+    .yt-link-card .yt-card-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(10, 14, 20, 0.08) 0%, rgba(10, 14, 20, 0.28) 45%, rgba(10, 14, 20, 0.9) 100%);
+    }
+
+    .yt-link-card .yt-card-badge {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -64%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 56px;
+      height: 56px;
+      padding: 0 12px;
+      border-radius: 50%;
+      background: rgba(200, 30, 30, 0.94);
+      color: #ffffff;
+      font-size: 22px;
+      font-weight: 800;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .yt-link-card .yt-card-badge-live {
+      border-radius: 999px;
+      font-size: 17px;
+      letter-spacing: 0.06em;
+    }
+
+    .yt-link-card.yt-link-card-live {
+      background: radial-gradient(circle at 50% 30%, #3a1d22 0%, #161d27 58%, #0d1117 100%);
+    }
+
+    .yt-link-card .yt-card-open {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(17, 21, 27, 0.82);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .yt-link-card .yt-card-text {
+      position: relative;
+      display: block;
+    }
+
+    .yt-link-card .yt-card-date {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #f0c96a;
+    }
+
+    .yt-link-card .yt-card-title {
+      display: block;
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.4;
+      color: #ffffff;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
+    }
+
+    html:not([data-yt="embed"]) .yt-show-embed { display: none !important; }
+    html[data-yt="embed"] .yt-show-link { display: none !important; }
+
     .youtube-live-note {
       margin-top: 10px;
       font-size: 13px;
@@ -914,11 +1041,11 @@
     }
 
     .youtube-video-item {
-      padding: 12px 14px;
       border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--bg);
       cursor: pointer;
+      overflow: hidden;
       transition: border-color 0.15s ease, background 0.15s ease;
     }
 
@@ -931,14 +1058,49 @@
       background: rgba(23, 55, 94, 0.06);
     }
 
+    .youtube-video-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      min-height: 44px;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .youtube-video-thumb {
+      flex: none;
+      width: 96px;
+      height: 54px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: #0d1117;
+    }
+
+    .youtube-video-text {
+      display: block;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .youtube-video-go {
+      flex: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
     .youtube-video-date {
+      display: block;
       font-size: 12px;
-      color: var(--gold);
+      color: var(--accent-dark);
       font-weight: 700;
       margin-bottom: 3px;
     }
 
     .youtube-video-title {
+      display: block;
       font-size: 14.5px;
       font-weight: 600;
       color: var(--text);
@@ -1050,11 +1212,30 @@
           <button class="tab-btn active" id="ytTabLatest" onclick="switchYoutubeMode('latest')">🎬 최근 설교 영상</button>
           <button class="tab-btn" id="ytTabLive" onclick="switchYoutubeMode('live')">🔴 실시간 라이브</button>
         </div>
-        <div class="youtube-player-wrap">
-          <iframe id="youtubePlayerFrame" src="https://www.youtube.com/embed/videoseries?list=UUE1EwPJR7vrpPBEJUCqmhOQ" title="세계참빛교회 유튜브 예배 영상" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+        <div class="youtube-player-wrap" id="youtubePlayerWrap">
+          <iframe id="youtubePlayerFrame" title="세계참빛교회 유튜브 예배 영상" data-src="https://www.youtube.com/embed/videoseries?list=UUE1EwPJR7vrpPBEJUCqmhOQ" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+          <a class="yt-link-card active" id="youtubeLatestCard" href="https://www.youtube.com/watch?v=A0R3Bn4NKQc" target="_blank" rel="noopener noreferrer" aria-label="유튜브에서 최신 설교 영상 보기">
+            <img class="yt-card-thumb" src="yt-A0R3Bn4NKQc.jpg" alt="2026.12.13 부르신 그대로 설교 영상 썸네일" />
+            <span class="yt-card-scrim"></span>
+            <span class="yt-card-badge" aria-hidden="true">▶</span>
+            <span class="yt-card-open">유튜브에서 보기 ↗</span>
+            <span class="yt-card-text">
+              <span class="yt-card-date">2026.12.13 · 주일 1부</span>
+              <span class="yt-card-title">부르신 그대로 (고전 7:17-24)</span>
+            </span>
+          </a>
+          <a class="yt-link-card yt-link-card-live" id="youtubeLiveCard" href="https://www.youtube.com/channel/UCE1EwPJR7vrpPBEJUCqmhOQ/live" target="_blank" rel="noopener noreferrer" aria-label="유튜브에서 세계참빛교회 실시간 라이브 보기">
+            <span class="yt-card-badge yt-card-badge-live" aria-hidden="true">LIVE</span>
+            <span class="yt-card-open">유튜브에서 보기 ↗</span>
+            <span class="yt-card-text">
+              <span class="yt-card-date">예배 시간 생방송</span>
+              <span class="yt-card-title">세계참빛교회 실시간 라이브</span>
+            </span>
+          </a>
         </div>
         <div class="youtube-live-note" id="youtubeLiveNote">
-          예배 시간에는 <strong>🔴 실시간 라이브</strong> 탭을 눌러 생방송을 시청하세요. 지난 설교 목록은 상단 <strong>라이브·영상</strong> 메뉴나 <strong>최근 설교 전체 보기</strong>에서 골라 볼 수 있습니다.
+          <span id="youtubeLiveNoteText">예배 시간에는 <strong>🔴 실시간 라이브</strong> 탭을 눌러 생방송을 시청하세요. 지난 설교 목록은 상단 <strong>라이브·영상</strong> 메뉴나 <strong>최근 설교 전체 보기</strong>에서 골라 볼 수 있습니다.</span>
+          <span class="yt-show-link"> 이 화면에서는 유튜브 재생 화면을 바로 띄울 수 없어, 카드를 누르면 유튜브로 이어집니다. <a href="https://worldchambit.github.io/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-dark); font-weight: 700;">공개 홈페이지에서 보기 ↗</a></span>
         </div>
       </div>
     </section>
@@ -1220,39 +1401,88 @@
             <button class="tab-btn active" id="ytPageTabLatest" onclick="switchYoutubePageMode('latest')">🎬 최근 설교 영상</button>
             <button class="tab-btn" id="ytPageTabLive" onclick="switchYoutubePageMode('live')">🔴 실시간 라이브</button>
           </div>
-          <div class="youtube-player-wrap">
-            <iframe id="youtubePagePlayerFrame" src="https://www.youtube.com/embed/videoseries?list=UUE1EwPJR7vrpPBEJUCqmhOQ" title="세계참빛교회 유튜브 예배 영상" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+          <div class="youtube-player-wrap" id="youtubePagePlayerWrap">
+            <iframe id="youtubePagePlayerFrame" title="세계참빛교회 유튜브 예배 영상" data-src="https://www.youtube.com/embed/videoseries?list=UUE1EwPJR7vrpPBEJUCqmhOQ" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+            <a class="yt-link-card active" id="youtubePageLatestCard" href="https://www.youtube.com/watch?v=A0R3Bn4NKQc" target="_blank" rel="noopener noreferrer" aria-label="유튜브에서 최신 설교 영상 보기">
+              <img class="yt-card-thumb" src="yt-A0R3Bn4NKQc.jpg" alt="2026.12.13 부르신 그대로 설교 영상 썸네일" />
+              <span class="yt-card-scrim"></span>
+              <span class="yt-card-badge" aria-hidden="true">▶</span>
+              <span class="yt-card-open">유튜브에서 보기 ↗</span>
+              <span class="yt-card-text">
+                <span class="yt-card-date">2026.12.13 · 주일 1부</span>
+                <span class="yt-card-title">부르신 그대로 (고전 7:17-24)</span>
+              </span>
+            </a>
+            <a class="yt-link-card yt-link-card-live" id="youtubePageLiveCard" href="https://www.youtube.com/channel/UCE1EwPJR7vrpPBEJUCqmhOQ/live" target="_blank" rel="noopener noreferrer" aria-label="유튜브에서 세계참빛교회 실시간 라이브 보기">
+              <span class="yt-card-badge yt-card-badge-live" aria-hidden="true">LIVE</span>
+              <span class="yt-card-open">유튜브에서 보기 ↗</span>
+              <span class="yt-card-text">
+                <span class="yt-card-date">예배 시간 생방송</span>
+                <span class="yt-card-title">세계참빛교회 실시간 라이브</span>
+              </span>
+            </a>
           </div>
           <div class="youtube-live-note" id="youtubePageLiveNote">
-            채널의 가장 최근 설교 영상을 바로 재생할 수 있습니다. 예배 시간에는 <strong>🔴 실시간 라이브</strong> 탭을 눌러 생방송을 시청하세요.
+            <span id="youtubePageLiveNoteText">채널의 가장 최근 설교 영상을 바로 재생할 수 있습니다. 예배 시간에는 <strong>🔴 실시간 라이브</strong> 탭을 눌러 생방송을 시청하세요.</span>
+            <span class="yt-show-link"> 이 화면에서는 유튜브 재생 화면을 바로 띄울 수 없어, 카드를 누르면 유튜브로 이어집니다. <a href="https://worldchambit.github.io/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-dark); font-weight: 700;">공개 홈페이지에서 보기 ↗</a></span>
           </div>
         </div>
 
         <div class="card">
           <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
             <h3 style="font-size:17px;">최근 설교 바로 보기</h3>
-            <span style="font-size:12px; color:var(--text-muted);">누르면 바로 재생</span>
+            <span style="font-size:12px; color:var(--text-muted);"><span class="yt-show-embed">누르면 바로 재생</span><span class="yt-show-link">누르면 유튜브에서 열림</span></span>
           </div>
           <ul class="youtube-video-list" id="youtubeVideoList">
-            <li class="youtube-video-item active" onclick="playYoutubeVideo('A0R3Bn4NKQc', this)">
-              <div class="youtube-video-date">2026.12.13 · 주일 1부</div>
-              <div class="youtube-video-title">부르신 그대로 (고전 7:17-24)</div>
+            <li class="youtube-video-item active" data-video="A0R3Bn4NKQc">
+              <a class="youtube-video-link" data-video-id="A0R3Bn4NKQc" href="https://www.youtube.com/watch?v=A0R3Bn4NKQc" target="_blank" rel="noopener noreferrer">
+                <img class="youtube-video-thumb" src="yt-A0R3Bn4NKQc.jpg" alt="2026.12.13 부르신 그대로 설교 영상 썸네일" loading="lazy" />
+                <span class="youtube-video-text">
+                  <span class="youtube-video-date">2026.12.13 · 주일 1부</span>
+                  <span class="youtube-video-title">부르신 그대로 (고전 7:17-24)</span>
+                </span>
+                <span class="youtube-video-go"><span class="yt-show-embed">▶ 재생</span><span class="yt-show-link">유튜브 ↗</span></span>
+              </a>
             </li>
-            <li class="youtube-video-item" onclick="playYoutubeVideo('hcuw3-4jV1Y', this)">
-              <div class="youtube-video-date">2026.12.06 · 주일</div>
-              <div class="youtube-video-title">고린도 교회 내부 문제-복음으로 해결 (고전 6:1-8, 19-20)</div>
+            <li class="youtube-video-item" data-video="hcuw3-4jV1Y">
+              <a class="youtube-video-link" data-video-id="hcuw3-4jV1Y" href="https://www.youtube.com/watch?v=hcuw3-4jV1Y" target="_blank" rel="noopener noreferrer">
+                <img class="youtube-video-thumb" src="yt-hcuw3-4jV1Y.jpg" alt="2026.12.06 고린도 교회 내부 문제-복음으로 해결 설교 영상 썸네일" loading="lazy" />
+                <span class="youtube-video-text">
+                  <span class="youtube-video-date">2026.12.06 · 주일</span>
+                  <span class="youtube-video-title">고린도 교회 내부 문제-복음으로 해결 (고전 6:1-8, 19-20)</span>
+                </span>
+                <span class="youtube-video-go"><span class="yt-show-embed">▶ 재생</span><span class="yt-show-link">유튜브 ↗</span></span>
+              </a>
             </li>
-            <li class="youtube-video-item" onclick="playYoutubeVideo('sBC2clJ87_M', this)">
-              <div class="youtube-video-date">2026.11.29 · 주일</div>
-              <div class="youtube-video-title">과거(상처, 실패)를 축복의 발판으로 만든 사람들 (고전 5:1-7)</div>
+            <li class="youtube-video-item" data-video="sBC2clJ87_M">
+              <a class="youtube-video-link" data-video-id="sBC2clJ87_M" href="https://www.youtube.com/watch?v=sBC2clJ87_M" target="_blank" rel="noopener noreferrer">
+                <img class="youtube-video-thumb" src="yt-sBC2clJ87_M.jpg" alt="2026.11.29 과거(상처, 실패)를 축복의 발판으로 만든 사람들 설교 영상 썸네일" loading="lazy" />
+                <span class="youtube-video-text">
+                  <span class="youtube-video-date">2026.11.29 · 주일</span>
+                  <span class="youtube-video-title">과거(상처, 실패)를 축복의 발판으로 만든 사람들 (고전 5:1-7)</span>
+                </span>
+                <span class="youtube-video-go"><span class="yt-show-embed">▶ 재생</span><span class="yt-show-link">유튜브 ↗</span></span>
+              </a>
             </li>
-            <li class="youtube-video-item" onclick="playYoutubeVideo('DTB09ajMURA', this)">
-              <div class="youtube-video-date">2026.11.22 · 주일</div>
-              <div class="youtube-video-title">비밀을 맡은 자에게 구할 것은 충성 (고전 4:1-2)</div>
+            <li class="youtube-video-item" data-video="DTB09ajMURA">
+              <a class="youtube-video-link" data-video-id="DTB09ajMURA" href="https://www.youtube.com/watch?v=DTB09ajMURA" target="_blank" rel="noopener noreferrer">
+                <img class="youtube-video-thumb" src="yt-DTB09ajMURA.jpg" alt="2026.11.22 비밀을 맡은 자에게 구할 것은 충성 설교 영상 썸네일" loading="lazy" />
+                <span class="youtube-video-text">
+                  <span class="youtube-video-date">2026.11.22 · 주일</span>
+                  <span class="youtube-video-title">비밀을 맡은 자에게 구할 것은 충성 (고전 4:1-2)</span>
+                </span>
+                <span class="youtube-video-go"><span class="yt-show-embed">▶ 재생</span><span class="yt-show-link">유튜브 ↗</span></span>
+              </a>
             </li>
-            <li class="youtube-video-item" onclick="playYoutubeVideo('uatrY6QiAKQ', this)">
-              <div class="youtube-video-date">2026.11.15 · 주일</div>
-              <div class="youtube-video-title">영에 속한 자 육에 속한 자 (고전 3:1-16)</div>
+            <li class="youtube-video-item" data-video="uatrY6QiAKQ">
+              <a class="youtube-video-link" data-video-id="uatrY6QiAKQ" href="https://www.youtube.com/watch?v=uatrY6QiAKQ" target="_blank" rel="noopener noreferrer">
+                <img class="youtube-video-thumb" src="yt-uatrY6QiAKQ.jpg" alt="2026.11.15 영에 속한 자 육에 속한 자 설교 영상 썸네일" loading="lazy" />
+                <span class="youtube-video-text">
+                  <span class="youtube-video-date">2026.11.15 · 주일</span>
+                  <span class="youtube-video-title">영에 속한 자 육에 속한 자 (고전 3:1-16)</span>
+                </span>
+                <span class="youtube-video-go"><span class="yt-show-embed">▶ 재생</span><span class="yt-show-link">유튜브 ↗</span></span>
+              </a>
             </li>
           </ul>
         </div>
@@ -1425,6 +1655,7 @@
 
     const BOARDS = {
       news: [
+        { title: "성탄 축제 일정 안내", date: "26.12.25" },
         { title: "전도자의 사명 계획표 작성 및 언약의 여정", date: "교회소식" },
         { title: "묵상기도 후 구역별 강단(설교) 포럼 · 점심 식사", date: "매주 주일" },
         { title: "중대원 및 구역공과 오후 1시 10분 · 2부 예배 2시 30분", date: "26.12.13" },
@@ -1434,7 +1665,39 @@
     };
 
     // 주간 교회 활동 글: 실제 교회 소식이 들어오면 아래 배열에 추가합니다.
-    const INITIAL_POSTS = [];
+    const INITIAL_POSTS = [
+      {
+        id: "christmas-2026",
+        category: "예배·모임",
+        date: "2026.12.19",
+        title: "성탄 축제 일정 안내",
+        excerpt: "2026년 12월 25일(금) 오후 1시, 세계 참빛 교회에서 열리는 성탄 축제에 행복하고 싶은 사람 누구나 함께하세요.",
+        image: "christmas-2026.jpg",
+        imageAlt: "함께하는 성탄축제 안내 포스터",
+        gradient: "linear-gradient(135deg, #253447 0%, #4b617d 100%)",
+        body: [
+          "2026 기쁘다 구주 오셨네",
+          "함께하는 성탄 축제에 여러분을 초대합니다.",
+          "",
+          "오늘 다윗의 동네에 너희를 위하여 구주가 나셨으니 곧 그리스도 주시니라 (누가복음 2:11)",
+          "",
+          "• 일시: 2026년 12월 25일 (금) 오후 1시",
+          "• 대상: 행복하고 싶은 사람 누구나",
+          "• 장소: 서울 광진구 용마산로 174 2층 세계 참빛 교회",
+          "",
+          "성탄 축제 순서",
+          "01. 렘넌트 몸찬양 — 나는 나는 하나님의 자녀, 승리하는 신분",
+          "02. 다윗 찬양대 — 찬양",
+          "03. 연극 — 에덴동산 사건",
+          "04. 박하윤 피아노 연주",
+          "05. 박소윤 영어 발표",
+          "06. 가족찬양",
+          "07. 레크레이션",
+          "08. 목사님 축도",
+          "09. 경품 및 다과"
+        ].join("\n")
+      }
+    ];
 
     let activeBoard = "news";
     let currentFilter = "all";
@@ -1532,10 +1795,17 @@
       const card = document.createElement("article");
       card.className = "activity-card";
       card.onclick = () => openDetail(post);
-      card.innerHTML = `
+      const thumb = post.image
+        ? `
+        <div class="activity-thumb has-image">
+          <img src="${escapeHtml(post.image)}" alt="${escapeHtml(post.imageAlt || post.title)}" loading="lazy" />
+          <span class="activity-tag">${escapeHtml(post.category)}</span>
+        </div>`
+        : `
         <div class="activity-thumb" style="background: ${post.gradient}">
           <span class="activity-tag">${escapeHtml(post.category)}</span>
-        </div>
+        </div>`;
+      card.innerHTML = `${thumb}
         <div class="activity-body">
           <div class="activity-date">${escapeHtml(post.date)}</div>
           <h3 class="activity-title">${escapeHtml(post.title)}</h3>
@@ -1633,7 +1903,16 @@
       document.getElementById("detailTag").textContent = post.category;
       document.getElementById("detailDate").textContent = post.date;
       document.getElementById("detailTitle").textContent = post.title;
-      document.getElementById("detailVisual").style.background = post.gradient;
+      const visual = document.getElementById("detailVisual");
+      if (post.image) {
+        visual.style.background = "transparent";
+        visual.style.height = "auto";
+        visual.innerHTML = `<img src="${escapeHtml(post.image)}" alt="${escapeHtml(post.imageAlt || post.title)}" style="display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; border-radius: 14px; border: 1px solid var(--border);" />`;
+      } else {
+        visual.style.background = post.gradient;
+        visual.style.height = "200px";
+        visual.innerHTML = "";
+      }
       document.getElementById("detailBody").textContent = post.body;
       showPage("detail");
     }
@@ -1654,46 +1933,101 @@
       }, 20);
     }
 
-    function switchYoutubeMode(mode) {
+    // ── YouTube 재생 영역 ──────────────────────────────────────────────
+    // 공개 홈페이지처럼 유튜브에 닿을 수 있는 곳에서만 iframe 플레이어를 띄우고,
+    // 피클 앱 미니앱(외부 네트워크가 막힌 화면)이나 오프라인에서는 iframe을 만들지 않고
+    // HTML에 미리 적어 둔 썸네일 카드·유튜브 링크로 이어 준다.
+    const YT_EMBED = {
+      latest: "https://www.youtube.com/embed/videoseries?list=UUE1EwPJR7vrpPBEJUCqmhOQ",
+      live: "https://www.youtube.com/embed/live_stream?channel=UCE1EwPJR7vrpPBEJUCqmhOQ",
+      video: "https://www.youtube.com/embed/"
+    };
+    let ytEmbedReady = false;
+    let ytHomeMode = "latest";
+    let ytPageMode = "latest";
+    let ytPageVideoId = null;
+
+    function probeYoutubeEmbed() {
+      return new Promise((resolve) => {
+        if (!/^https?:$/.test(location.protocol)) { resolve(false); return; }
+        let settled = false;
+        const finish = (ok) => { if (settled) return; settled = true; resolve(ok); };
+        const timer = setTimeout(() => finish(false), 2500);
+        const img = new Image();
+        img.onload = () => { clearTimeout(timer); finish(true); };
+        img.onerror = () => { clearTimeout(timer); finish(false); };
+        img.src = "https://i.ytimg.com/vi/A0R3Bn4NKQc/mqdefault.jpg?ytprobe=" + Date.now();
+      });
+    }
+
+    function applyYoutubeHome() {
+      const isLive = ytHomeMode === "live";
+      document.getElementById("ytTabLatest").classList.toggle("active", !isLive);
+      document.getElementById("ytTabLive").classList.toggle("active", isLive);
+      document.getElementById("youtubeLatestCard").classList.toggle("active", !isLive);
+      document.getElementById("youtubeLiveCard").classList.toggle("active", isLive);
       const frame = document.getElementById("youtubePlayerFrame");
-      const note = document.getElementById("youtubeLiveNote");
-      document.getElementById("ytTabLatest").classList.toggle("active", mode === "latest");
-      document.getElementById("ytTabLive").classList.toggle("active", mode === "live");
-      if (mode === "live") {
-        frame.src = "https://www.youtube.com/embed/live_stream?channel=UCE1EwPJR7vrpPBEJUCqmhOQ";
-        note.innerHTML = "현재 진행 중인 유튜브 실시간 예배 방송을 재생합니다. 방송 시간이 아닐 때는 <strong>🎬 최근 설교 영상</strong> 탭을 이용해 주세요.";
+      const note = document.getElementById("youtubeLiveNoteText");
+      if (isLive) {
+        if (ytEmbedReady) frame.src = YT_EMBED.live;
+        note.innerHTML = ytEmbedReady
+          ? "현재 진행 중인 유튜브 실시간 예배 방송을 재생합니다. 방송 시간이 아닐 때는 <strong>🎬 최근 설교 영상</strong> 탭을 이용해 주세요."
+          : "<strong>🔴 실시간 라이브</strong> 카드를 누르면 유튜브 채널의 생방송으로 이어집니다. 방송 시간이 아닐 때는 <strong>🎬 최근 설교 영상</strong> 탭을 눌러 주세요.";
       } else {
-        frame.src = "https://www.youtube.com/embed/videoseries?list=UUE1EwPJR7vrpPBEJUCqmhOQ";
-        note.innerHTML = "예배 시간에는 <strong>🔴 실시간 라이브</strong> 탭을 눌러 생방송을 시청하세요. 지난 설교 목록은 상단 <strong>라이브·영상</strong> 메뉴나 <strong>최근 설교 전체 보기</strong>에서 골라 볼 수 있습니다.";
+        if (ytEmbedReady) frame.src = YT_EMBED.latest;
+        note.innerHTML = ytEmbedReady
+          ? "예배 시간에는 <strong>🔴 실시간 라이브</strong> 탭을 눌러 생방송을 시청하세요. 지난 설교 목록은 상단 <strong>라이브·영상</strong> 메뉴나 <strong>최근 설교 전체 보기</strong>에서 골라 볼 수 있습니다."
+          : "<strong>🎬 최근 설교 영상</strong> 카드를 누르면 최신 설교가 유튜브에서 열립니다. 지난 설교는 <strong>최근 설교 전체 보기</strong>에서 골라 볼 수 있습니다.";
       }
+    }
+
+    function setActiveVideoItem(el) {
+      document.querySelectorAll(".youtube-video-item").forEach((item) => item.classList.remove("active"));
+      if (el) el.classList.add("active");
+    }
+
+    function applyYoutubePage() {
+      const isLive = ytPageMode === "live";
+      document.getElementById("ytPageTabLatest").classList.toggle("active", !isLive);
+      document.getElementById("ytPageTabLive").classList.toggle("active", isLive);
+      document.getElementById("youtubePageLatestCard").classList.toggle("active", !isLive);
+      document.getElementById("youtubePageLiveCard").classList.toggle("active", isLive);
+      const frame = document.getElementById("youtubePagePlayerFrame");
+      const note = document.getElementById("youtubePageLiveNoteText");
+      if (isLive) {
+        if (ytEmbedReady) frame.src = YT_EMBED.live;
+        note.innerHTML = ytEmbedReady
+          ? "현재 진행 중인 유튜브 실시간 예배 방송을 재생합니다. 방송 시간이 아닐 때는 <strong>🎬 최근 설교 영상</strong> 탭을 이용해 주세요."
+          : "<strong>🔴 실시간 라이브</strong> 카드를 누르면 유튜브 채널의 생방송으로 이어집니다. 방송 시간이 아닐 때는 <strong>🎬 최근 설교 영상</strong> 탭을 눌러 주세요.";
+      } else {
+        if (ytEmbedReady) {
+          frame.src = ytPageVideoId ? YT_EMBED.video + encodeURIComponent(ytPageVideoId) : YT_EMBED.latest;
+        }
+        note.innerHTML = ytPageVideoId
+          ? "선택한 설교 영상을 재생하고 있습니다. 실시간 방송은 <strong>🔴 실시간 라이브</strong> 탭에서 시청하세요."
+          : (ytEmbedReady
+            ? "채널의 가장 최근 설교 영상을 바로 재생할 수 있습니다. 예배 시간에는 <strong>🔴 실시간 라이브</strong> 탭을 눌러 생방송을 시청하세요."
+            : "<strong>최근 설교 바로 보기</strong>에서 설교를 누르면 유튜브에서 열립니다. 예배 시간에는 <strong>🔴 실시간 라이브</strong> 탭을 눌러 생방송으로 이어지세요.");
+      }
+    }
+
+    function switchYoutubeMode(mode) {
+      ytHomeMode = mode === "live" ? "live" : "latest";
+      applyYoutubeHome();
     }
 
     function switchYoutubePageMode(mode) {
-      const frame = document.getElementById("youtubePagePlayerFrame");
-      const note = document.getElementById("youtubePageLiveNote");
-      document.getElementById("ytPageTabLatest").classList.toggle("active", mode === "latest");
-      document.getElementById("ytPageTabLive").classList.toggle("active", mode === "live");
-      document.querySelectorAll(".youtube-video-item").forEach((item) => item.classList.remove("active"));
-      if (mode === "live") {
-        frame.src = "https://www.youtube.com/embed/live_stream?channel=UCE1EwPJR7vrpPBEJUCqmhOQ";
-        note.innerHTML = "현재 진행 중인 유튜브 실시간 예배 방송을 재생합니다. 방송 시간이 아닐 때는 <strong>🎬 최근 설교 영상</strong> 탭을 이용해 주세요.";
-      } else {
-        frame.src = "https://www.youtube.com/embed/videoseries?list=UUE1EwPJR7vrpPBEJUCqmhOQ";
-        note.innerHTML = "채널의 가장 최근 설교 영상을 바로 재생할 수 있습니다. 예배 시간에는 <strong>🔴 실시간 라이브</strong> 탭을 눌러 생방송을 시청하세요.";
-        const first = document.querySelector(".youtube-video-item");
-        if (first) first.classList.add("active");
-      }
+      ytPageMode = mode === "live" ? "live" : "latest";
+      ytPageVideoId = null;
+      setActiveVideoItem(ytPageMode === "latest" ? document.querySelector(".youtube-video-item") : null);
+      applyYoutubePage();
     }
 
     function playYoutubeVideo(videoId, el) {
-      const frame = document.getElementById("youtubePagePlayerFrame");
-      const note = document.getElementById("youtubePageLiveNote");
-      document.getElementById("ytPageTabLatest").classList.add("active");
-      document.getElementById("ytPageTabLive").classList.remove("active");
-      document.querySelectorAll(".youtube-video-item").forEach((item) => item.classList.remove("active"));
-      if (el) el.classList.add("active");
-      frame.src = "https://www.youtube.com/embed/" + encodeURIComponent(videoId);
-      note.innerHTML = "선택한 설교 영상을 재생하고 있습니다. 실시간 방송은 <strong>🔴 실시간 라이브</strong> 탭에서 시청하세요.";
+      ytPageMode = "latest";
+      ytPageVideoId = videoId;
+      setActiveVideoItem(el);
+      applyYoutubePage();
     }
 
     function escapeHtml(str) {
@@ -1703,6 +2037,26 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
+
+    // 유튜브 임베드 가능 여부를 확인한 뒤에만 iframe을 띄운다 (미니앱·오프라인에서는 썸네일 카드 유지)
+    document.querySelectorAll(".youtube-video-link").forEach((link) => {
+      link.addEventListener("click", (e) => {
+        if (document.documentElement.dataset.yt !== "embed") return; // 미니앱 등에서는 유튜브로 바로 이어지는 링크
+        e.preventDefault();
+        const item = link.closest(".youtube-video-item");
+        playYoutubeVideo(link.dataset.videoId, item);
+      });
+    });
+
+    applyYoutubeHome();
+    applyYoutubePage();
+    probeYoutubeEmbed().then((ok) => {
+      document.documentElement.dataset.yt = ok ? "embed" : "link";
+      if (!ok) return;
+      ytEmbedReady = true;
+      applyYoutubeHome();
+      applyYoutubePage();
+    });
 
     renderBoard();
     renderPosts();
