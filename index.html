@@ -864,6 +864,49 @@
       color: var(--accent-dark);
     }
 
+    /* 상세 페이지의 현장 사진 갤러리 (예: 성탄축제 현장 사진) */
+    .detail-gallery {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      max-width: 560px;
+      margin: 22px auto 0;
+    }
+
+    .detail-gallery[hidden] {
+      display: none;
+    }
+
+    @media (min-width: 600px) {
+      .detail-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .detail-gallery-item {
+      margin: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .detail-gallery-item img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .detail-gallery-caption {
+      display: block;
+      padding: 10px 12px 11px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
 
     .prayer-list {
       list-style: none;
@@ -1693,6 +1736,7 @@
         <h1 id="detailTitle" style="font-size: 22px; line-height: 1.35; margin-bottom: 16px;"></h1>
         <div id="detailVisual" style="height: 200px; border-radius: 14px; margin-bottom: 18px;"></div>
         <p id="detailBody" style="font-size: 15px; line-height: 1.75; white-space: pre-line;"></p>
+        <div id="detailGallery" class="detail-gallery" hidden></div>
         <div id="detailLinks" class="detail-links" hidden></div>
       </article>
     </main>
@@ -1877,6 +1921,10 @@
         image: "christmas-2026.jpg",
         imageAlt: "함께하는 성탄축제 안내 포스터",
         gradient: "linear-gradient(135deg, #253447 0%, #4b617d 100%)",
+        gallery: [
+          { src: "christmas-2026-play.jpg", alt: "연극 '에덴동산 사건'", caption: "연극 '에덴동산 사건'" },
+          { src: "christmas-2026-piano.jpg", alt: "피아노 찬양 연주", caption: "피아노 찬양 연주" }
+        ],
         links: [
           {
             url: "https://www.youtube.com/watch?v=XAQ0pjwSukU",
@@ -2130,6 +2178,20 @@
         visual.innerHTML = "";
       }
       document.getElementById("detailBody").textContent = post.body;
+      const galleryBox = document.getElementById("detailGallery");
+      const gallery = Array.isArray(post.gallery) ? post.gallery : [];
+      if (gallery.length) {
+        galleryBox.innerHTML = gallery.map(item => `
+          <figure class="detail-gallery-item">
+            <img src="${escapeHtml(item.src)}" alt="${escapeHtml(item.alt || item.caption || "")}" loading="lazy" />
+            ${item.caption ? `<figcaption class="detail-gallery-caption">${escapeHtml(item.caption)}</figcaption>` : ""}
+          </figure>
+        `).join("");
+        galleryBox.hidden = false;
+      } else {
+        galleryBox.innerHTML = "";
+        galleryBox.hidden = true;
+      }
       const linksBox = document.getElementById("detailLinks");
       const links = Array.isArray(post.links) ? post.links : [];
       if (links.length) {
